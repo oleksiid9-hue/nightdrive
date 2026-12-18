@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightdrive — прокат авто</title>
+<meta name="claude:search" content="Лендинг прокату авто українською: перший екран з позашляховиком, переваги, популярні авто з цінами за добу і фільтром, кроки оренди, умови й форма бронювання. Темний стиль з помаранчевими акцентами. Car rental website landing page.">
+
+<meta name="description" content="Прокат авто від доби: седани й позашляховики, страховка в ціні, подача авто до дверей.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* усі розміри в rem: на великих моніторах сайт масштабується */
+html{font-size:max(16px,min(calc(100vw / 80),calc(100svh / 50)));scroll-behavior:smooth}
+:root{
+  --bg:#0b0b0c;--bg2:#141416;--card:#18181b;--line:#2a2a2e;
+  --ink:#f4f4f5;--mute:#a1a1aa;--acc:#8b5cf6;--acc2:#a78bfa;
+  --hf:'Unbounded',system-ui,sans-serif;--bf:'Onest',system-ui,sans-serif;
+  --edge:max(1.25rem,calc((100% - 75rem)/2));--r:1.125rem;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--bf);font-size:1rem;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{padding-inline:var(--edge)}
+.acc{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:.75rem;background:var(--acc);color:#fff;font-weight:600;font-size:.95rem;border:0;border-radius:99rem;padding:.4rem .45rem .4rem 1.35rem;min-height:3rem;cursor:pointer;transition:background .25s,transform .25s;font-family:inherit}
+.btn i{width:2.1rem;height:2.1rem;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;font-style:normal;font-size:1.05rem;transition:transform .25s}
+.btn:hover{background:var(--acc2)}
+.btn:hover i{transform:translateX(.2rem)}
+.btn.ghost{background:transparent;border:1px solid #3f3f46;color:var(--ink)}
+.btn.ghost i{background:var(--acc);color:#fff}
+.btn.ghost:hover{border-color:var(--acc)}
+h1,h2,h3{font-family:var(--hf);line-height:1.08;text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:800}
+section{padding-block:5.5rem}
+/* шапка */
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--hf);font-weight:800;font-size:1.3rem;letter-spacing:.02em}
+.logo svg{width:2rem;height:1.6rem}
+.logo small{display:block;font-family:var(--bf);font-weight:400;font-size:.72rem;color:var(--mute);letter-spacing:0;text-transform:none;margin-top:-.15rem}
+/* перший екран */
+.ico{display:inline-block;width:2.2rem;height:2.2rem;flex:none;color:var(--ink)}
+.ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* чому ми */
+/* автопарк */
+/* як орендувати */
+/* умови */
+/* бронювання */
+.big{font-family:var(--hf);font-weight:800;font-size:clamp(4rem,16vw,13rem);line-height:.9;color:transparent;-webkit-text-stroke:1px #2e2e33;margin-top:2rem;letter-spacing:-.02em;user-select:none}
+/* поява блоків */
+.rv{opacity:0;transform:translateY(1.5rem);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+/* планшет */
+/* телефон */
+
+/* ── top ── */
+.top{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.85);backdrop-filter:blur(12px);border-bottom:1px solid #1d1d20}
+.top .wrap{display:flex;align-items:center;gap:2rem;height:4.6rem}
+.nav{display:flex;gap:1.9rem;margin-inline:auto;font-size:.92rem}
+.nav a{opacity:.85;transition:color .2s}
+.nav a:hover{color:var(--acc);opacity:1}
+.tel{font-weight:600;font-size:.95rem;white-space:nowrap}
+.tel:hover{color:var(--acc)}
+.soc{display:flex;gap:.5rem;margin-left:-1rem}
+.soc a{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid #3f3f46;display:grid;place-items:center;transition:border-color .2s,background .2s}
+.soc a:hover{border-color:var(--acc);background:rgba(139,92,246,.15)}
+.soc svg{width:1.15rem;height:1.15rem;fill:var(--ink)}
+.burger{display:none;background:none;border:1px solid #3f3f46;color:var(--ink);border-radius:99rem;padding:.55rem 1rem;font:inherit;font-size:.9rem;cursor:pointer}
+@media (max-width:1100px){
+  .nav,.top .tel{display:none}
+  .soc{margin-left:auto}
+  .burger{display:block}
+  .top .wrap{gap:.6rem}
+  .top .btn{display:none}
+}
+@media (max-width:640px){
+  .top .wrap{gap:.4rem}
+  .soc{gap:.35rem}
+  .soc a{width:2.4rem;height:2.4rem}
+  .burger{padding:.5rem .8rem;white-space:nowrap}
+}
+@media (max-width:420px){
+  .top .logo{font-size:1.05rem;gap:.45rem}
+  .top .logo svg{width:1.6rem;height:1.3rem}
+}
+
+/* ── mnav ── */
+.mnav{position:fixed;inset:0;z-index:80;background:var(--bg);padding:1.5rem 1.25rem;display:flex;flex-direction:column;gap:1.4rem;font-family:var(--hf);font-size:1.4rem;text-transform:uppercase}
+.mnav button{align-self:flex-end;background:none;border:0;color:var(--ink);font-size:2rem;cursor:pointer}
+.mnav .btn{font-family:var(--bf);text-transform:none;align-self:flex-start;margin-top:1rem}
+
+/* ── hero ── */
+.kick{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.kick b{color:var(--acc);font-weight:500}
+.hero{padding-block:0 2.5rem;position:relative;overflow:hidden}
+/* як у столяра: фото справа на всю висоту, текст зліва на суцільному тлі — не налазить на машину */
+.hero .stage{position:relative;min-height:max(34rem,calc(100svh - 4.6rem - 8rem));display:flex;align-items:center}
+.hero-img{position:absolute;top:0;right:0;width:60%;height:100%;object-fit:cover;object-position:82% 60%}
+.hero-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 40%,rgba(11,11,12,.55) 44%,transparent 52%),
+             linear-gradient(0deg,var(--bg) 0%,transparent 22%),
+             radial-gradient(40% 50% at 72% 78%,rgba(139,92,246,.22),transparent 70%)}
+.hero .stage .wrap{position:relative;z-index:1;width:100%;padding-block:3.5rem}
+.hero-col{max-width:min(31rem,37vw)}
+.hero h1{font-size:clamp(2.2rem,3.9vw,3.4rem);font-weight:800;margin:1.1rem 0 1.3rem}
+.hero p.lead{color:#d4d4d8;font-size:1.08rem;max-width:28rem;margin-bottom:2rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.feats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:1rem;border-top:1px solid var(--line);padding-top:1.8rem}
+.feat{display:flex;align-items:center;gap:.8rem;font-size:.9rem;line-height:1.3;padding-inline:1rem;border-left:1px solid var(--line)}
+.feat:first-child{border-left:0;padding-left:0}
+@media (max-width:1100px){
+  .feats{grid-template-columns:repeat(3,1fr);row-gap:1.4rem}
+  .feat:nth-child(4){border-left:0;padding-left:0}
+}
+/* планшет і телефон: фото зверху, текст під ним */
+@media (max-width:1000px){
+  .hero .stage{display:block;min-height:0}
+  .hero-img{position:relative;width:100%;height:clamp(16rem,56vw,30rem);object-position:60% 60%;
+    -webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent);mask-image:linear-gradient(to bottom,#000 75%,transparent)}
+  .hero-shade{display:none}
+  .hero .stage .wrap{padding-block:.5rem 2rem}
+  .hero-col{max-width:36rem}
+}
+@media (max-width:640px){
+  .hero h1{font-size:2rem}
+  .hero-img{height:clamp(13rem,62vw,20rem)}
+  .hero .kick{letter-spacing:.14em;font-size:.74rem}
+  .feats{grid-template-columns:1fr 1fr}
+  .feat{border-left:0;padding-left:0}
+  .feat:last-child{grid-column:1/-1}
+  .hero .cta .btn{width:100%;justify-content:space-between}
+}
+
+/* ── why ── */
+.why .head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.4rem}
+.why .head p{color:var(--mute);max-width:21rem}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.card{background:linear-gradient(160deg,#1c1c1f,#111113);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem 1.4rem 1.8rem;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-.3rem);border-color:#3f3f46}
+.card.hot{background:linear-gradient(150deg,#9d6bff,#6d28d9);border-color:transparent}
+.card .ico{display:block;margin-bottom:1.4rem}
+.card h3{font-size:1.05rem;font-weight:600;margin-bottom:.7rem;line-height:1.25}
+.card p{font-size:.92rem;color:#c4c4cc}
+.card.hot p{color:#ede4ff}
+@media (max-width:1100px){
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .why .head{flex-direction:column;align-items:start}
+}
+
+/* ── fleet ── */
+.fleet .g{display:grid;grid-template-columns:1fr;gap:2.2rem}
+.fleet .side{display:grid;grid-template-columns:1fr auto;column-gap:3rem;align-items:end}
+.fleet .side h2{grid-row:span 2}
+.fleet .side p{margin:0 0 1rem!important;max-width:26rem}
+.fleet .side .chips{margin:0}
+.fleet .side .btn{display:none}
+.fleet .side p{color:var(--mute);margin:1.1rem 0 1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.chip{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99rem;padding:.5rem 1rem;font:inherit;font-size:.88rem;cursor:pointer;min-height:2.6rem}
+.chip.on{background:var(--acc);border-color:var(--acc)}
+.list{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.car{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s}
+.car:hover{border-color:var(--acc)}
+.car .ph{aspect-ratio:4/3;overflow:hidden;background:radial-gradient(70% 70% at 50% 100%,rgba(139,92,246,.45),#111 70%)}
+.car .ph img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.2s}
+.car:hover .ph img{transform:scale(1.06)}
+.car .b{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.2rem;flex:1}
+.car h3{font-family:var(--bf);text-transform:none;font-size:1.1rem;font-weight:600}
+.car .t{font-size:.85rem;color:var(--mute)}
+.car .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:1rem}
+.car .pr{font-family:var(--hf);font-size:1.35rem;font-weight:600}
+.car .pr small{font-family:var(--bf);font-size:.8rem;color:var(--mute);font-weight:400}
+.go{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--acc);color:#fff;border:0;display:grid;place-items:center;font-size:1.1rem;cursor:pointer;transition:transform .25s}
+.go:hover{transform:translateX(.2rem)}
+@media (max-width:1100px){
+  .fleet .side{grid-template-columns:1fr}
+  .fleet .side h2{grid-row:auto;margin-bottom:1rem}
+  .list{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ── how ── */
+.how{text-align:center}
+.how .sub{color:#d4d4d8;max-width:34rem;margin:1rem auto 2.4rem}
+.how h2 em{font-style:italic;color:var(--acc)}
+.road{max-width:52rem;margin-inline:auto;border-radius:1.4rem;overflow:hidden;border:1px solid #3a3a3f;aspect-ratio:16/8}
+.road img{width:100%;height:100%;object-fit:cover;object-position:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:52rem;margin:1.4rem auto 0;text-align:left}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem 1.3rem 1.4rem;display:flex;gap:1rem}
+.step .ico{color:var(--acc);width:2rem;height:2rem}
+.step h3{font-family:var(--bf);text-transform:none;font-size:1rem;font-weight:600;margin-bottom:.3rem}
+.step p{font-size:.9rem;color:var(--mute)}
+@media (max-width:640px){
+  .road{aspect-ratio:4/3}
+}
+
+/* ── faq ── */
+.faq .g{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:start}
+.faq .g>div:first-child p{color:var(--mute);margin-top:1rem}
+details{border-bottom:1px solid var(--line);padding:1.15rem 0}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:1.02rem;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:1.4rem;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:#c4c4cc;margin-top:.7rem;font-size:.95rem;max-width:40rem}
+@media (max-width:1100px){
+  .faq .g{grid-template-columns:1fr;gap:1.5rem}
+}
+
+/* ── book ── */
+.book .box{display:grid;grid-template-columns:1fr 1.15fr;border-radius:1.6rem;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+.book .ph{position:relative;min-height:100%}
+.book .ph img{width:100%;height:100%;object-fit:cover;object-position:center}
+form{padding:2.6rem 2.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+form h2{grid-column:1/-1;font-size:clamp(1.5rem,2.6vw,2.1rem)}
+form .note{grid-column:1/-1;color:var(--mute);margin-top:-.4rem;font-size:.95rem}
+label{display:flex;flex-direction:column;gap:.4rem;font-size:.82rem;color:var(--mute)}
+label.full{grid-column:1/-1}
+input,select{background:#0e0e10;border:1px solid var(--line);border-radius:.8rem;color:var(--ink);font:inherit;font-size:1rem;padding:.8rem .9rem;min-height:3rem;width:100%}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.reply{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.85rem;color:var(--mute)}
+.reply span{width:100%}
+.reply input{display:none}
+.reply label{flex-direction:row;cursor:pointer}
+.reply label b{border:1px solid var(--line);border-radius:99rem;padding:.5rem 1rem;color:var(--ink);font-weight:500}
+.reply input:checked+b{background:var(--acc);border-color:var(--acc)}
+form .btn{grid-column:1/-1;justify-self:start;margin-top:.4rem}
+.ok{grid-column:1/-1;color:#7ee2a8;font-weight:500}
+.small{grid-column:1/-1;font-size:.78rem;color:#71717a}
+@media (max-width:900px){
+  .book .box{grid-template-columns:1fr}
+  .book .ph{aspect-ratio:16/9}
+}
+@media (max-width:640px){
+  form{grid-template-columns:1fr;padding:1.8rem 1.25rem}
+}
+
+/* ── footer ── */
+footer{border-top:1px solid #1d1d20;padding-block:2.6rem 2rem;color:var(--mute);font-size:.9rem}
+footer .g{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
+footer .links{display:flex;gap:1.5rem;flex-wrap:wrap}
+footer a:hover{color:var(--acc)}
+
+/* ── call ── */
+.fab{position:fixed;right:1.25rem;bottom:1.25rem;z-index:60;display:flex;align-items:center;gap:.75rem;max-width:calc(100% - 2.5rem);
+  background:var(--acc);color:#fff;border-radius:99rem;padding:.45rem 1.4rem .45rem .45rem;box-shadow:0 .6rem 1.8rem rgba(139,92,246,.45);transition:background .25s,transform .25s}
+.fab:hover{background:var(--acc2);transform:translateY(-2px)}
+.fab-ico{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:#fff;display:grid;place-items:center;animation:ring 2.4s infinite}
+.fab-ico svg{width:1.2rem;height:1.2rem;fill:var(--acc)}
+.fab-txt{font-size:.82rem;line-height:1.25}
+.fab-txt b{display:block;font-size:.95rem}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}60%{box-shadow:0 0 0 .7rem rgba(255,255,255,0)}}
+@media (max-width:640px){.fab{right:.75rem;bottom:.75rem;max-width:calc(100% - 1.5rem)}}
+@media (prefers-reduced-motion:reduce){.fab-ico{animation:none}}
+/* телефон: кнопка з'являється, коли кнопки першого екрана вже прогорнуті — щоб їх не закривала */
+@media (max-width:640px){.fab{transition:opacity .3s,transform .3s}.fab.off{opacity:0;transform:translateY(1rem);pointer-events:none}}
+
+/* ── спільні @media (base/responsive.css) ── */
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+@media (max-width:640px){
+  section{padding-block:3.8rem}
+  .cards,.list,.steps{grid-template-columns:1fr}
+  .logo small{display:none}
+}</style>
+</head>
+<body>
+<!-- ▼ top -->
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Nightdrive — на початок">
+      <svg viewBox="0 0 32 26" aria-hidden="true"><path d="M9 0h8L8 26H0z" fill="#8b5cf6"/><path d="M23 0h8l-9 26h-8z" fill="#8b5cf6"/></svg>
+      <span>Nightdrive<small>прокат авто</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#fleet">Автопарк</a>
+      <a href="#why">Чому ми</a>
+      <a href="#how">Як орендувати</a>
+      <a href="#faq">Умови</a>
+      <a href="#book">Контакти</a>
+    </nav>
+    <div class="soc">
+      <a href="#" aria-label="Написати в Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-.9.4-.9 1.4 0 1.7l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.9 3.6c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-.9-.7-1.6-1.8-1.6zM9.9 14.5l-.4 4-1.4-4.6 9.8-6.2z"/></svg></a>
+      <a href="#" aria-label="Написати у Viber" title="Viber"><svg viewBox="0 0 24 24"><path d="M12 2C6.9 2 3 5.4 3 10.3c0 2.8 1.2 5 3.2 6.5V21l3.6-2.4c.7.1 1.4.2 2.2.2 5.1 0 9-3.4 9-8.4S17.1 2 12 2zm4.6 12.3c-.3.8-1.3 1.3-2 1.2-2.6-.3-5.9-3.4-6.6-6.1-.2-.8.3-1.8 1.1-2.1.4-.1.8 0 1 .4l.8 1.4c.2.4.1.8-.2 1.1l-.4.4c.4 1.3 1.6 2.5 2.9 2.9l.4-.4c.3-.3.7-.4 1.1-.2l1.4.8c.4.2.6.6.5 1z"/></svg></a>
+    </div>
+    <a class="tel" href="tel:+380000000000">+38 (000) 000-00-00</a>
+    <a class="btn" href="#book">Забронювати <i>→</i></a>
+    <button class="burger" id="burger" aria-expanded="false">☰ Меню</button>
+  </div>
+</header>
+<!-- ▲ top -->
+
+<!-- ▼ mnav -->
+<div class="mnav" id="mnav" hidden>
+  <button aria-label="Закрити меню" id="mclose">×</button>
+  <a href="#fleet">Автопарк</a>
+  <a href="#why">Чому ми</a>
+  <a href="#how">Як орендувати</a>
+  <a href="#faq">Умови</a>
+  <a href="#book">Контакти</a>
+  <a class="btn" href="tel:+380000000000">Зателефонувати <i>→</i></a>
+</div>
+<!-- ▲ mnav -->
+
+<!-- ▼ hero -->
+<main>
+<section class="hero">
+  <div class="stage">
+    <img class="hero-img" src="img/hero.jpg" alt="Чорний спорткар Mercedes-AMG на набережній із яхтами" width="1800" height="1013">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-col">
+        <p class="kick">Статус <b>–</b> Стиль <b>–</b> Життя наповну</p>
+        <h1>Надійні авто під вашу <span class="acc">подорож</span></h1>
+        <p class="lead">Підберемо авто під ваш маршрут і бюджет та передамо його там, де вам зручно. Оренда від доби, страховка вже в ціні.</p>
+        <div class="cta">
+          <a class="btn" href="#fleet">Обрати авто <i>→</i></a>
+          <a class="btn ghost" href="tel:+380000000000">Зателефонувати <i>→</i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="feats">
+      <div class="feat"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></span>Оренда<br>від доби</div>
+      <div class="feat"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Страховка<br>в ціні</div>
+      <div class="feat"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Подача<br>до дверей</div>
+      <div class="feat"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 15v-3l2-5h14l2 5v3"/><rect x="3" y="12" width="18" height="5" rx="1.5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></span>Седани й<br>позашляховики</div>
+      <div class="feat"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>Зв'язок<br>24/7</div>
+    </div>
+  </div>
+</section>
+<!-- ▲ hero -->
+
+<!-- ▼ why -->
+<section class="why rv" id="why">
+  <div class="wrap">
+    <div class="head">
+      <h2>Чому орендують <span class="acc">у нас</span></h2>
+      <p>Не просто ключі від авто: ми робимо поїздку простою, безпечною та зручною.</p>
+    </div>
+    <div class="cards">
+      <div class="card hot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 15v-3l2-5h14l2 5v3"/><rect x="3" y="12" width="18" height="5" rx="1.5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></span><h3>Авто під будь-яку задачу</h3><p>Від економного седана для міста до просторого позашляховика для сім'ї.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Гнучкий термін</h3><p>Доба, тиждень чи місяць: що довше, то нижча ціна за день.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Безпечно й чесно</h3><p>Авто після сервісу, страховка в ціні, усі умови прописані в договорі.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><h3>На зв'язку 24/7</h3><p>Якщо щось трапилось у дорозі, ми відповідаємо в будь-який час.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ▲ why -->
+
+<!-- ▼ fleet -->
+<section class="fleet rv" id="fleet">
+  <div class="wrap g">
+    <div class="side">
+      <h2>Популярні <span class="acc">авто</span></h2>
+      <p>Ці моделі беруть найчастіше: для міста, відрядження чи поїздки на вихідні.</p>
+      <div class="chips" role="group" aria-label="Тип авто">
+        <button class="chip on" data-f="all">Усі</button>
+        <button class="chip" data-f="sedan">Седани</button>
+        <button class="chip" data-f="suv">Позашляховики</button>
+      </div>
+      <a class="btn ghost" href="#book">Підібрати авто <i>→</i></a>
+    </div>
+    <div class="list">
+      <article class="car" data-t="suv"><div class="ph"><img src="img/car-suv-studio.jpg" alt="Volkswagen Tiguan" width="1800" height="1013"></div><div class="b"><h3>Volkswagen Tiguan</h3><span class="t">Позашляховик · 7 місць · автомат</span><div class="row"><span class="pr">2 400 ₴ <small>/ доба</small></span><button class="go" data-car="Volkswagen Tiguan" aria-label="Забронювати Volkswagen Tiguan">→</button></div></div></article>
+      <article class="car" data-t="sedan"><div class="ph"><img src="img/car-sedan-white.jpg" alt="Toyota Corolla" width="1800" height="1223"></div><div class="b"><h3>Toyota Corolla</h3><span class="t">Седан · 5 місць · автомат</span><div class="row"><span class="pr">1 400 ₴ <small>/ доба</small></span><button class="go" data-car="Toyota Corolla" aria-label="Забронювати Toyota Corolla">→</button></div></div></article>
+      <article class="car" data-t="suv"><div class="ph"><img src="img/car-suv-sunset.jpg" alt="Jeep Wagoneer" width="1800" height="1200"></div><div class="b"><h3>Jeep Wagoneer</h3><span class="t">Позашляховик · 7 місць · автомат</span><div class="row"><span class="pr">3 900 ₴ <small>/ доба</small></span><button class="go" data-car="Jeep Wagoneer" aria-label="Забронювати Jeep Wagoneer">→</button></div></div></article>
+      <article class="car" data-t="sedan"><div class="ph"><img src="img/car-sedan-house.jpg" alt="Honda Accord" width="1800" height="1200"></div><div class="b"><h3>Honda Accord</h3><span class="t">Седан · 5 місць · автомат</span><div class="row"><span class="pr">1 700 ₴ <small>/ доба</small></span><button class="go" data-car="Honda Accord" aria-label="Забронювати Honda Accord">→</button></div></div></article>
+    </div>
+  </div>
+</section>
+<!-- ▲ fleet -->
+
+<!-- ▼ how -->
+<section class="how rv" id="how">
+  <div class="wrap">
+    <h2>Їдьте далі <br><em>з Nightdrive</em></h2>
+    <p class="sub">Відкривайте нові куточки свого міста і знаходьте драйв разом з нами.</p>
+    <div class="road"><img src="img/road.jpg" alt="Седан на гірській дорозі на заході сонця" width="1800" height="1200"></div>
+    <div class="steps">
+      <div class="step"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 15v-3l2-5h14l2 5v3"/><rect x="3" y="12" width="18" height="5" rx="1.5"/></svg></span><div><h3>Оберіть авто</h3><p>На сайті або за телефоном, разом із датами.</p></div></div>
+      <div class="step"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div><h3>Підпишіть договір</h3><p>Потрібні паспорт і посвідчення водія.</p></div></div>
+      <div class="step"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/></svg></span><div><h3>Отримайте ключі</h3><p>Заберіть авто або ми привеземо його до вас.</p></div></div>
+    </div>
+  </div>
+</section>
+<!-- ▲ how -->
+
+<!-- ▼ faq -->
+<section class="faq rv" id="faq">
+  <div class="wrap g">
+    <div>
+      <h2>Умови <span class="acc">оренди</span></h2>
+      <p>Коротко про те, що зазвичай питають перед першою поїздкою.</p>
+    </div>
+    <div>
+      <details open><summary>Яка застава і коли її повертають?</summary><p>Розмір застави залежить від класу авто й зазначений у договорі. Повертаємо її в день повернення авто, якщо воно ціле.</p></details>
+      <details><summary>Хто може орендувати авто?</summary><p>Водій від 21 року зі стажем від 2 років. Потрібні паспорт і посвідчення водія.</p></details>
+      <details><summary>Що входить у ціну?</summary><p>Страховка, технічний огляд і підтримка в дорозі. Пальне не входить: авто видаємо з повним баком і так само приймаємо.</p></details>
+      <details><summary>Чи можна виїжджати за межі міста?</summary><p>Так, по Україні без обмежень. Про виїзд за кордон домовляємося окремо.</p></details>
+      <details><summary>Можна подати авто на вокзал чи в аеропорт?</summary><p>Так, назвіть адресу і час під час бронювання.</p></details>
+    </div>
+  </div>
+</section>
+<!-- ▲ faq -->
+
+<!-- ▼ book -->
+<section class="book rv" id="book">
+  <div class="wrap">
+    <div class="box">
+      <div class="ph"><img src="img/keys.jpg" alt="Рука тримає ключ від авто" width="1800" height="2700"></div>
+      <form name="booking" method="POST" data-netlify="true" id="form">
+        <input type="hidden" name="form-name" value="booking">
+        <h2>Забронювати <span class="acc">авто</span></h2>
+        <p class="note">Залиште заявку, і ми підтвердимо бронь та назвемо точну ціну.</p>
+        <label class="full">Авто
+          <select name="car" id="carSel">
+            <option>Ще не обрав, допоможіть підібрати</option>
+            <option>Volkswagen Tiguan</option><option>Toyota Corolla</option><option>Jeep Wagoneer</option><option>Honda Accord</option>
+          </select></label>
+        <label>Забрати<input type="date" name="from" required></label>
+        <label>Повернути<input type="date" name="to" required></label>
+        <label>Ваше ім'я<input name="name" autocomplete="name" required></label>
+        <label>Телефон<input name="phone" type="tel" autocomplete="tel" value="+380" required></label>
+        <div class="reply"><span>Куди вам відповісти?</span>
+          <label><input type="radio" name="reply" value="Дзвінок" checked><b>Дзвінок</b></label>
+          <label><input type="radio" name="reply" value="Telegram"><b>Telegram</b></label>
+          <label><input type="radio" name="reply" value="Viber"><b>Viber</b></label>
+        </div>
+        <button class="btn" type="submit">Надіслати заявку <i>→</i></button>
+        <p class="ok" id="ok" hidden>Дякуємо! Заявку прийнято, скоро з вами зв'яжемося.</p>
+        <p class="small">Натискаючи кнопку, ви погоджуєтеся з політикою конфіденційності.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<!-- ▲ book -->
+
+<!-- ▼ footer -->
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <a href="#" class="logo"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M9 0h8L8 26H0z" fill="#8b5cf6"/><path d="M23 0h8l-9 26h-8z" fill="#8b5cf6"/></svg><span>Nightdrive<small>прокат авто</small></span></a>
+      <div class="links"><a href="tel:+380000000000">+38 (000) 000-00-00</a><a href="#">Telegram</a><a href="#">Viber</a><a href="#">Instagram</a></div>
+      <span>© 2026 Nightdrive</span>
+    </div>
+  </div>
+</footer>
+<!-- ▲ footer -->
+
+<!-- ▼ call -->
+<a class="fab" href="tel:+380000000000" aria-label="Зателефонуйте — допоможемо обрати авто">
+  <span class="fab-ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>
+  <span class="fab-txt"><b>Зателефонуйте</b>допоможемо обрати авто</span>
+</a>
+<!-- ▲ call -->
+<script>// ── base ──
+{
+// мобільне меню
+const mnav=document.getElementById('mnav'),bur=document.getElementById('burger');
+bur.onclick=()=>{mnav.hidden=false;bur.setAttribute('aria-expanded','true')};
+const closeM=()=>{mnav.hidden=true;bur.setAttribute('aria-expanded','false')};
+document.getElementById('mclose').onclick=closeM;
+mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeM));
+
+// фільтр авто
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+  document.querySelectorAll('.car').forEach(car=>car.hidden=!(c.dataset.f==='all'||car.dataset.t===c.dataset.f));
+});
+
+// кнопка на картці авто підставляє модель у форму
+const sel=document.getElementById('carSel');
+document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{sel.value=b.dataset.car;document.getElementById('book').scrollIntoView({behavior:'smooth'})});
+
+// дати: не раніше сьогодні
+const today=new Date().toISOString().slice(0,10);
+document.querySelectorAll('input[type=date]').forEach(i=>i.min=today);
+
+// форма (Netlify Forms)
+document.getElementById('form').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,ok=document.getElementById('ok');
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+    ok.textContent=r.ok?'Дякуємо! Заявку прийнято, скоро з вами зв\'яжемося.':'Не вдалося надіслати. Зателефонуйте нам, будь ласка.';
+  }catch(_){ok.textContent='Не вдалося надіслати. Зателефонуйте нам, будь ласка.'}
+  ok.hidden=false;
+});
+
+// поява блоків при гортанні
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(s=>new URLSearchParams(location.search).has('shot')?s.classList.add('in'):io.observe(s));
+}
+
+// ── call ──
+{
+const fab=document.querySelector('.fab'),heroCta=document.querySelector('.hero .cta');
+if(fab&&heroCta&&'IntersectionObserver' in window){
+  new IntersectionObserver(([e])=>fab.classList.toggle('off',e.isIntersecting||e.boundingClientRect.top>0)).observe(heroCta);
+}
+}</script>
+</body>
+</html>
